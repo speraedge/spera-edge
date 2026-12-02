@@ -1,29 +1,24 @@
 {
   "universe": "NIFTY_500",
   "expected": 501,
-  "mapped": 500,
-  "retrieved": 500,
+  "mapped": 501,
+  "retrieved": 501,
   "retrieval_failures": [],
-  "official_placeholders": [
-    {
-      "Symbol": "DUMMYHEG",
-      "ISIN": "DUM545A01024"
-    }
-  ],
+  "official_placeholders": [],
   "unresolved_identities": [],
   "research_pass": 0,
-  "research_review": 486,
-  "research_fail": 15,
-  "last_session": "2026-11-23",
-  "generated_utc": "2026-11-23T14:52:12.038133+00:00",
+  "research_review": 489,
+  "research_fail": 12,
+  "last_session": "2026-12-02",
+  "generated_utc": "2026-12-02T12:06:30.323778+00:00",
   "source": "Upstox historical candles + official NSE constituent identities",
   "quality": "REVIEW_UNVERIFIED_CORPORATE_ACTIONS",
   "certified": false,
   "breadth": {
-    "coverage": 500,
+    "coverage": 501,
     "eligible_50": 500,
     "eligible_200": 492,
-    "above_50_pct": 55.6,
-    "above_200_pct": 49.0
+    "above_50_pct": 58.2,
+    "above_200_pct": 48.4
   }
 }
