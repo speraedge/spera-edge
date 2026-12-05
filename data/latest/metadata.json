@@ -1,8 +1,8 @@
 {
   "universe": "NIFTY_TOTAL_MARKET",
-  "expected": 752,
-  "mapped": 751,
-  "retrieved": 751,
+  "expected": 751,
+  "mapped": 750,
+  "retrieved": 750,
   "retrieval_failures": [],
   "official_placeholders": [
     {
@@ -13,17 +13,17 @@
   "unresolved_identities": [],
   "research_pass": 0,
   "research_review": 724,
-  "research_fail": 28,
-  "last_session": "2026-12-03",
-  "generated_utc": "2026-12-04T04:54:57.383431+00:00",
+  "research_fail": 27,
+  "last_session": "2026-12-04",
+  "generated_utc": "2026-12-05T05:13:48.126837+00:00",
   "source": "Upstox historical candles + official NSE constituent identities",
   "quality": "REVIEW_UNVERIFIED_CORPORATE_ACTIONS",
   "certified": false,
   "breadth": {
-    "coverage": 751,
+    "coverage": 750,
     "eligible_50": 750,
     "eligible_200": 735,
-    "above_50_pct": 52.1,
-    "above_200_pct": 47.2
+    "above_50_pct": 50.8,
+    "above_200_pct": 47.1
   }
 }
