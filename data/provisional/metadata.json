@@ -1,24 +1,37 @@
 {
   "universe": "NIFTY_500",
-  "expected": 501,
-  "mapped": 501,
-  "retrieved": 501,
-  "retrieval_failures": [],
+  "expected": 500,
+  "mapped": 500,
+  "retrieved": 497,
+  "retrieval_failures": [
+    {
+      "symbol": "ZYDUSLIFE",
+      "error": "UpstoxDataError"
+    },
+    {
+      "symbol": "ZYDUSWELL",
+      "error": "UpstoxDataError"
+    },
+    {
+      "symbol": "ECLERX",
+      "error": "UpstoxDataError"
+    }
+  ],
   "official_placeholders": [],
   "unresolved_identities": [],
   "research_pass": 0,
-  "research_review": 489,
-  "research_fail": 12,
-  "last_session": "2026-12-03",
-  "generated_utc": "2026-12-03T16:07:59.010494+00:00",
+  "research_review": 487,
+  "research_fail": 13,
+  "last_session": "2026-12-18",
+  "generated_utc": "2026-12-18T18:30:05.254520+00:00",
   "source": "Upstox historical candles + official NSE constituent identities",
   "quality": "REVIEW_UNVERIFIED_CORPORATE_ACTIONS",
   "certified": false,
   "breadth": {
-    "coverage": 501,
-    "eligible_50": 500,
-    "eligible_200": 492,
-    "above_50_pct": 58.6,
-    "above_200_pct": 48.4
+    "coverage": 497,
+    "eligible_50": 497,
+    "eligible_200": 490,
+    "above_50_pct": 56.1,
+    "above_200_pct": 49.0
   }
 }
