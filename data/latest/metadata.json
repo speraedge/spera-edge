@@ -14,8 +14,8 @@
   "research_pass": 0,
   "research_review": 727,
   "research_fail": 24,
-  "last_session": "2026-12-17",
-  "generated_utc": "2026-12-18T10:11:02.353775+00:00",
+  "last_session": "2026-12-18",
+  "generated_utc": "2026-12-19T10:28:30.375995+00:00",
   "source": "Upstox historical candles + official NSE constituent identities",
   "quality": "REVIEW_UNVERIFIED_CORPORATE_ACTIONS",
   "certified": false,
@@ -24,6 +24,6 @@
     "eligible_50": 750,
     "eligible_200": 737,
     "above_50_pct": 48.9,
-    "above_200_pct": 45.2
+    "above_200_pct": 46.4
   }
 }
