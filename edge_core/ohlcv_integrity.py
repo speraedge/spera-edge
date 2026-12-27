@@ -7,9 +7,22 @@ VERIFIED_SPECIAL_SESSIONS = {
     '2026-11-08': 'NSE 2026 Muhurat Trading special session',
 }
 
+# NSE Capital Market (Equities) holidays for 2026, from circular
+# NSE/CMTR/71775 (12-Dec-2025). The 15-Jan Maharashtra election closure is
+# additionally listed on NSE's official exchange-communication holiday page.
+NSE_EQUITY_HOLIDAYS = {
+    '2026-01-15', '2026-01-26', '2026-03-03', '2026-03-26',
+    '2026-03-31', '2026-04-03', '2026-04-14', '2026-05-01',
+    '2026-05-28', '2026-06-26', '2026-09-14', '2026-10-02',
+    '2026-10-20', '2026-11-10', '2026-11-24', '2026-12-25',
+}
+NSE_HOLIDAY_SOURCE = (
+    'https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf'
+)
+
 
 def snapshot_is_fresh(last_session, now):
-    """Conservative weekday completion check; unverified holidays fail closed."""
+    """Require the latest completed NSE session, skipping official holidays."""
     current = pd.Timestamp(now)
     if current.tzinfo is None or pd.isna(current):
         raise ValueError('Timezone-aware current time required')
@@ -17,7 +30,10 @@ def snapshot_is_fresh(last_session, now):
     expected = current.normalize().tz_localize(None)
     if current.hour < 16:
         expected -= pd.Timedelta(days=1)
-    while expected.dayofweek >= 5 and str(expected.date()) not in VERIFIED_SPECIAL_SESSIONS:
+    while (
+        expected.dayofweek >= 5
+        and str(expected.date()) not in VERIFIED_SPECIAL_SESSIONS
+    ) or str(expected.date()) in NSE_EQUITY_HOLIDAYS:
         expected -= pd.Timedelta(days=1)
     return pd.Timestamp(last_session).date() == expected.date()
 
