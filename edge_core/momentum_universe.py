@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import io
 import time
+from urllib.parse import urlparse
 from typing import Tuple
 
 import pandas as pd
@@ -74,16 +75,23 @@ NIFTY_TOTAL_MARKET = UniverseSpec(
 )
 
 
-def _headers() -> dict:
-    return {
+def _headers(referer: str | None = None) -> dict:
+    """Browser-like headers for the public NSE Indices CSV endpoints."""
+    headers = {
         "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/120.0.0.0 Safari/537.36"
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
         ),
-        "Accept": "text/csv,text/plain,*/*",
-        "Connection": "close",
+        "Accept": "text/csv,application/csv,text/plain,*/*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Cache-Control": "no-cache",
+        "Pragma": "no-cache",
+        "Connection": "keep-alive",
     }
+    if referer:
+        headers["Referer"] = referer
+        headers["Origin"] = referer.rstrip("/")
+    return headers
 
 
 def parse_constituent_csv(text: str, spec: UniverseSpec) -> tuple[pd.DataFrame, str]:
@@ -148,13 +156,32 @@ def fetch_official_universe(
     errors = []
     response = None
     source_url = None
+    session = requests.Session()
+    warmed_origins: set[str] = set()
 
     for url in spec.urls:
+        parsed = urlparse(url)
+        origin = f"{parsed.scheme}://{parsed.netloc}"
+        referer = origin + "/"
+        # Reuse same-origin cookies from the public site landing page before
+        # requesting its constituent CSV download.
+        if origin not in warmed_origins:
+            try:
+                session.get(
+                    referer,
+                    headers=_headers(),
+                    timeout=(connect_timeout_sec, min(read_timeout_sec, 20)),
+                )
+            except requests.RequestException:
+                # Archive hosts may not expose a landing page; try the CSV.
+                pass
+            warmed_origins.add(origin)
+
         for attempt in range(1, attempts_per_url + 1):
             try:
-                r = requests.get(
+                r = session.get(
                     url,
-                    headers=_headers(),
+                    headers=_headers(referer),
                     timeout=(connect_timeout_sec, read_timeout_sec),
                 )
                 r.raise_for_status()
@@ -177,6 +204,7 @@ def fetch_official_universe(
             f"after retries. " + " | ".join(errors[-6:])
         )
 
+    session.close()
     df, industry_col = parse_constituent_csv(response.text, spec)
     df.attrs["universe_source_url"] = source_url
     return df, industry_col
