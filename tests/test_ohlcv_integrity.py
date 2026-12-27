@@ -161,5 +161,26 @@ class OhlcvIntegrityTests(unittest.TestCase):
                 self.assertEqual(snapshot_is_fresh(session, pd.Timestamp(now)), expected)
 
 
+    def test_official_2027_nse_holidays_are_skipped(self):
+        from edge_core.ohlcv_integrity import snapshot_is_fresh
+        cases = [
+            ('2027-01-25', '2027-01-26T17:00:00+05:30', True),
+            ('2027-03-09', '2027-03-10T17:00:00+05:30', True),
+            ('2027-03-19', '2027-03-22T17:00:00+05:30', True),
+            ('2027-03-25', '2027-03-26T17:00:00+05:30', True),
+            ('2027-04-13', '2027-04-15T17:00:00+05:30', True),
+            ('2027-04-16', '2027-04-19T17:00:00+05:30', True),
+            ('2027-05-14', '2027-05-17T17:00:00+05:30', True),
+            ('2027-06-15', '2027-06-16T17:00:00+05:30', True),
+        ]
+        for session, now, expected in cases:
+            with self.subTest(session=session, now=now):
+                self.assertEqual(snapshot_is_fresh(session, pd.Timestamp(now)), expected)
+
+    def test_2027_muhurat_trading_is_not_marked_as_holiday(self):
+        from edge_core.ohlcv_integrity import snapshot_is_fresh
+        self.assertTrue(snapshot_is_fresh(
+            '2027-10-29', pd.Timestamp('2027-10-29T17:00:00+05:30')))
+
 if __name__ == "__main__":
     unittest.main()
