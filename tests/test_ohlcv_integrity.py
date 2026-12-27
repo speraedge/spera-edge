@@ -148,5 +148,18 @@ class OhlcvIntegrityTests(unittest.TestCase):
                 self.assertEqual(snapshot_is_fresh(session, pd.Timestamp(now)), expected)
 
 
+    def test_christmas_holiday_weekend_uses_last_nse_session(self):
+        from edge_core.ohlcv_integrity import snapshot_is_fresh
+        cases = [
+            ('2026-12-24', '2026-12-27T23:23:11+05:30', True),
+            ('2026-12-24', '2026-12-28T09:00:00+05:30', True),
+            ('2026-12-24', '2026-12-28T16:00:00+05:30', False),
+            ('2026-12-25', '2026-12-27T23:23:11+05:30', False),
+        ]
+        for session, now, expected in cases:
+            with self.subTest(session=session, now=now):
+                self.assertEqual(snapshot_is_fresh(session, pd.Timestamp(now)), expected)
+
+
 if __name__ == "__main__":
     unittest.main()
