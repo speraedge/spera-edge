@@ -18,7 +18,7 @@ NSE_EQUITY_HOLIDAYS = {
     # 2027 NSE Capital Market holidays: circular NSE/CMTR/78111 (22-Dec-2026).
     '2027-01-26', '2027-03-10', '2027-03-22', '2027-03-26',
     '2027-04-14', '2027-04-15', '2027-04-19', '2027-05-17',
-    '2027-06-16', '2027-10-29',
+    '2027-06-16',
 }
 NSE_HOLIDAY_SOURCE = (
     'https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf'
