@@ -1,8 +1,8 @@
 {
   "universe": "NIFTY_TOTAL_MARKET",
-  "fetched_utc": "2026-12-19T10:28:32.270247+00:00",
+  "fetched_utc": "2026-12-27T18:07:26.934072+00:00",
   "membership_source": "https://nsearchives.nseindia.com/content/indices/ind_niftytotalmarket_list.csv",
-  "membership_sha256": "816eb83e895e967fb2995471153328fa2ce1ed3c76009aab8489b3bca77f3f07",
+  "membership_sha256": "d68395fd7a7762dcff7f09e241e9bbc6a6bb407320dea5ab6a58115455188496",
   "membership_rows": 751,
   "benchmark_status": "UNAVAILABLE",
   "benchmark_error_type": "ValueError"

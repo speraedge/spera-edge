@@ -12,18 +12,18 @@
   ],
   "unresolved_identities": [],
   "research_pass": 0,
-  "research_review": 727,
-  "research_fail": 24,
-  "last_session": "2026-12-18",
-  "generated_utc": "2026-12-19T10:28:30.375995+00:00",
+  "research_review": 730,
+  "research_fail": 21,
+  "last_session": "2026-12-24",
+  "generated_utc": "2026-12-27T18:07:24.000318+00:00",
   "source": "Upstox historical candles + official NSE constituent identities",
   "quality": "REVIEW_UNVERIFIED_CORPORATE_ACTIONS",
   "certified": false,
   "breadth": {
     "coverage": 750,
     "eligible_50": 750,
-    "eligible_200": 737,
-    "above_50_pct": 48.9,
-    "above_200_pct": 46.4
+    "eligible_200": 739,
+    "above_50_pct": 38.3,
+    "above_200_pct": 39.8
   }
 }
